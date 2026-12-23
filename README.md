@@ -115,14 +115,6 @@ Send `POST http://localhost:3000/api/profiles` with this raw JSON body:
 
 Expect **201** and the created profile with ID 2. For an invalid request, send `{ "name": "Aida Example" }`. Expect **400** and `{ "error": "email is required." }`.
 
-**Valid result:**
-
-![POST profile: 201 in Postman](screenshots/10-post-valid.jpg)
-
-**Invalid result (also demonstrates the validation middleware):**
-
-![POST missing email: 400 in Postman](screenshots/11-post-invalid.jpg)
-
 ### 4. PUT a profile
 
 Send `PUT http://localhost:3000/api/profiles/2` with this raw JSON body:
@@ -139,37 +131,13 @@ Send `PUT http://localhost:3000/api/profiles/2` with this raw JSON body:
 
 Expect **200** and the updated title and skills. To test invalid skills, replace the array with `"skills": "Express"`; expect **400** and `{ "error": "skills must be an array of nonempty strings." }`. Use the valid body with ID 999 to check **404**.
 
-**Valid result:**
-
-![PUT profile: 200 in Postman](screenshots/12-put-valid.jpg)
-
-**Invalid result:**
-
-![PUT invalid skills: 400 in Postman](screenshots/13-put-invalid.jpg)
-
 ### 5. DELETE a profile
 
 Send `DELETE http://localhost:3000/api/profiles/2`. Expect **200**, a `"Profile deleted."` message, and the deleted profile. Send it again; expect **404** and `{ "error": "Profile not found." }`.
 
-**Valid result:**
-
-![DELETE profile: 200 in Postman](screenshots/14-delete-valid.jpg)
-
-**Invalid result:**
-
-![DELETE missing profile: 404 in Postman](screenshots/15-delete-invalid.jpg)
-
 ### 6. Other errors
 
 Send `GET http://localhost:3000/api/unknown`. Expect **404** and `{ "error": "Route not found." }`. To test malformed JSON, send `POST http://localhost:3000/api/profiles` with **Body → raw → JSON** containing only `{`. Expect **400** and `{ "error": "Invalid JSON body." }`.
-
-**Unknown route:**
-
-![Unknown route: 404 in Postman](screenshots/16-unknown-route.jpg)
-
-**Malformed JSON:**
-
-![Malformed JSON: 400 in Postman](screenshots/17-malformed-json.jpg)
 
 ## Reflection
 
